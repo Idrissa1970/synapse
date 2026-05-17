@@ -1,0 +1,66 @@
+# ============================================================
+# Marktplaats Bargain Bot — Configuration
+# ============================================================
+
+telegram:
+  token: "YOUR_BOT_TOKEN"        # @BotFather token
+  chat_id: "YOUR_CHAT_ID"        # target chat / channel ID
+
+scraper:
+  request_delay_seconds: 3       # polite delay between requests
+  max_retries: 3
+  timeout_seconds: 15
+  results_per_page: 30
+
+scheduler:
+  interval_minutes: 10           # how often to scan
+
+database:
+  path: "data/listings.db"
+
+# ============================================================
+# Searches to monitor
+# ============================================================
+searches:
+  - name: "iPhone 13"
+    query: "iphone 13"
+    category_id: 322              # Telefoons
+    max_price: 400
+    bargain_threshold: 0.30       # flag if ≥30% below market average
+    min_listings_for_avg: 5       # need at least N listings to compute avg
+    condition: ["Zo goed als nieuw", "Gebruikt"]
+    exclude_keywords: ["defect", "kapot", "scherm stuk", "onderdelen"]
+    postcode: ""                  # leave empty for nationwide
+    distance_meters: 0
+
+  - name: "PlayStation 5"
+    query: "playstation 5"
+    category_id: 31               # Spelcomputers
+    max_price: 450
+    bargain_threshold: 0.25
+    min_listings_for_avg: 5
+    condition: []
+    exclude_keywords: ["disc edition", "defect"]
+    postcode: ""
+    distance_meters: 0
+
+  - name: "MacBook Pro"
+    query: "macbook pro"
+    category_id: 278              # Laptops
+    max_price: 1200
+    bargain_threshold: 0.30
+    min_listings_for_avg: 5
+    condition: ["Zo goed als nieuw", "Gebruikt"]
+    exclude_keywords: ["defect", "kapot", "onderdelen", "los scherm"]
+    postcode: ""
+    distance_meters: 0
+
+# ============================================================
+# Marktplaats category reference (common IDs)
+# ============================================================
+# 31   – Spelcomputers & Games
+# 278  – Laptops & Notebooks
+# 322  – Mobiele Telefoons en Communicatie
+# 359  – Audio, Tv en Foto
+# 504  – Fietsen en Brommers
+# 91   – Auto's
