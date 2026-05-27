@@ -1,3 +1,4 @@
+# ── Marktplaats Bargain Bot ───────────────────────────────────────────────────
 httpx==0.27.0
 beautifulsoup4==4.12.3
 lxml==5.2.2
@@ -8,3 +9,14 @@ aiosqlite==0.20.0
 rich==13.7.1
 fake-useragent==1.5.1
 tenacity==8.3.0
+
+# ── AI Company Orchestrator ───────────────────────────────────────────────────
+anthropic>=0.40.0
+
+# Stripe (optional — install only if you have a Stripe account)
+stripe>=9.0.0
+
+# Google Gmail API (optional — install only if using service account mode)
+google-auth>=2.29.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.130.0
